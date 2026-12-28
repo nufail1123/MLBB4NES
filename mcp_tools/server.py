@@ -115,8 +115,40 @@ def pull_hero_assets(hero_id: str, target_dir: str) -> dict[str, Any]:
     dest_assets_root.mkdir(parents=True, exist_ok=True)
 
     pulled_files: list[str] = []
+    target_paths: list[str] = []
+    astc_files: list[str] = []
     skipped_files: list[str] = []
     errors: list[str] = []
+    seen_remote: set[str] = set()
+
+    def _pull_one(remote_file: str) -> None:
+        if remote_file in seen_remote:
+            return
+        seen_remote.add(remote_file)
+
+        rel_to_assets = remote_file.removeprefix(base_remote).lstrip("/")
+        if _is_ignored_asset(rel_to_assets, ignore_prefixes, ignore_paths):
+            skipped_files.append(rel_to_assets)
+            return
+
+        local_file = dest_assets_root / rel_to_assets
+        local_file.parent.mkdir(parents=True, exist_ok=True)
+
+        pull_proc = subprocess.run(
+            ["adb", "pull", remote_file, str(local_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if pull_proc.returncode == 0 and local_file.exists():
+            pulled_files.append(str(local_file))
+            target_paths.append(f"dragon2017/assets/{rel_to_assets}")
+            if rel_to_assets.startswith("AstcInPack/"):
+                astc_files.append(f"dragon2017/assets/{rel_to_assets}")
+        else:
+            errors.append(
+                f"adb pull {remote_file}: {pull_proc.stderr.strip() or pull_proc.stdout.strip()}"
+            )
 
     for rel_folder, patterns in path_patterns.items():
         clean_folder = rel_folder.strip("/")
@@ -130,6 +162,8 @@ def pull_hero_assets(hero_id: str, target_dir: str) -> dict[str, Any]:
         )
         if ls_proc.returncode != 0:
             err_msg = ls_proc.stderr.strip() or ls_proc.stdout.strip() or "adb shell find failed"
+            if clean_folder.startswith("AstcInPack/") and "no such file or directory" in err_msg.lower():
+                continue
             errors.append(f"{clean_folder}: {err_msg}")
             continue
 
@@ -147,27 +181,29 @@ def pull_hero_assets(hero_id: str, target_dir: str) -> dict[str, Any]:
             if not _matches_hero_pattern(rel_to_folder, hero_id_str, patterns):
                 continue
 
-            local_file = dest_assets_root / rel_to_assets
-            local_file.parent.mkdir(parents=True, exist_ok=True)
+            _pull_one(remote_file)
 
-            pull_proc = subprocess.run(
-                ["adb", "pull", remote_file, str(local_file)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            if pull_proc.returncode == 0 and local_file.exists():
-                pulled_files.append(str(local_file))
-            else:
-                errors.append(
-                    f"adb pull {remote_file}: {pull_proc.stderr.strip() or pull_proc.stdout.strip()}"
-                )
+            # For UI/android/ matches, also probe mirroring file under AstcInPack/UI/android/
+            if clean_folder == "UI/android":
+                astc_remote = f"{base_remote}/AstcInPack/UI/android/{rel_to_folder}"
+                if astc_remote not in seen_remote:
+                    chk = subprocess.run(
+                        ["adb", "shell", "test", "-f", astc_remote],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    if chk.returncode == 0:
+                        _pull_one(astc_remote)
 
     return {
         "hero_id": hero_id_str,
         "target_dir": str(dest_root),
         "pulled_count": len(pulled_files),
         "pulled_files": pulled_files,
+        "target_paths": target_paths,
+        "astc_in_pack_count": len(astc_files),
+        "astc_in_pack_files": astc_files,
         "skipped_duplicates_count": len(skipped_files),
         "errors": errors,
     }
@@ -449,6 +485,14 @@ def validate_and_pack(workspace_dir: str, zip_name: str) -> dict[str, Any]:
 
     data = _load_hero_map()
     ignore_prefixes: list[str] = data.get("ignore_prefixes", ["zzp1_", "zzp2_", "zzp_"])
+    official_roots = tuple(
+        sorted(
+            {
+                *(k.strip("/").replace("\\", "/") + "/" for k in data.get("path_patterns", {})),
+                "AstcInPack/UI/android/",
+            }
+        )
+    )
 
     all_files: list[Path] = [p for p in assets_dir.rglob("*") if p.is_file()]
     if not all_files:
@@ -459,12 +503,19 @@ def validate_and_pack(workspace_dir: str, zip_name: str) -> dict[str, Any]:
 
     zero_byte_files: list[str] = []
     duplicate_files: list[str] = []
+    astc_files: list[str] = []
+    recognized_paths: list[str] = []
     for file_path in all_files:
-        rel = str(file_path.relative_to(archive_base))
+        rel = str(file_path.relative_to(archive_base)).replace("\\", "/")
+        rel_to_assets = str(file_path.relative_to(assets_dir)).replace("\\", "/")
         if file_path.stat().st_size == 0:
             zero_byte_files.append(rel)
         if any(file_path.name.startswith(prefix) for prefix in ignore_prefixes):
             duplicate_files.append(rel)
+        if rel_to_assets.startswith("AstcInPack/UI/android/"):
+            astc_files.append(rel)
+        if any(rel_to_assets.startswith(root) for root in official_roots):
+            recognized_paths.append(rel)
 
     if zero_byte_files or duplicate_files:
         return {
@@ -488,6 +539,8 @@ def validate_and_pack(workspace_dir: str, zip_name: str) -> dict[str, Any]:
         "valid": True,
         "zip_path": str(zip_path),
         "packed_files_count": len(all_files),
+        "astc_files_count": len(astc_files),
+        "recognized_paths_count": len(recognized_paths),
         "zip_size_bytes": zip_path.stat().st_size,
     }
 

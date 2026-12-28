@@ -13,6 +13,15 @@
   "path_patterns": {
     "UI/android/": [
       "Hero{hero_id}_add.unity3d",
+      "Hero{hero_id}[0-9]*.unity3d",
+      "Hero{hero_id}[0-9]*_add.unity3d",
+      "Hero{hero_id}*_color*_add.unity3d",
+      "UI_Skill_Hero{hero_id}.unity3d",
+      "HeroShowAnim{hero_id}_add.unity3d"
+    ],
+    "AstcInPack/UI/android/": [
+      "Hero{hero_id}_add.unity3d",
+      "Hero{hero_id}[0-9]*.unity3d",
       "Hero{hero_id}[0-9]*_add.unity3d",
       "Hero{hero_id}*_color*_add.unity3d",
       "UI_Skill_Hero{hero_id}.unity3d",
