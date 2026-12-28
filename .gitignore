@@ -1,0 +1,15 @@
+# Build artifacts Rust
+target/
+
+# File kerja sementara, ekstraksi, & backup aset game lokal
+workspace/
+
+# Python (mcp_tools)
+__pycache__/
+*.py[cod]
+.venv/
+mcp_tools/.venv/
+
+# File OS & editor
+.DS_Store
+Thumbs.db

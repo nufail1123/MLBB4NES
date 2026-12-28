@@ -1,0 +1,23 @@
+[project]
+name = "mlbb-harness-mcp"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "nufail1123", email = "nufail1123@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "demucs>=4.0.1",
+    "mcp>=2.4.1",
+    "opencv-python>=5.1.0.95",
+    "pillow>=13.0.0",
+    "unitypy>=1.25.4",
+    "yt-dlp>=2026.12.12",
+]
+
+[project.scripts]
+mlbb-harness-mcp = "mlbb_harness_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

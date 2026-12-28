@@ -1,0 +1,3219 @@
+{
+  "android_base_path": "/sdcard/Android/data/com.mobile.legends/files/dragon2017/assets",
+  "ignore_prefixes": [
+    "zzp1_",
+    "zzp2_",
+    "zzp_"
+  ],
+  "ignore_paths": [
+    "img/",
+    "AStarPath/",
+    "Tower"
+  ],
+  "path_patterns": {
+    "UI/android/": [
+      "Hero{hero_id}_add.unity3d",
+      "Hero{hero_id}[0-9]*_add.unity3d",
+      "Hero{hero_id}*_color*_add.unity3d",
+      "UI_Skill_Hero{hero_id}.unity3d",
+      "HeroShowAnim{hero_id}_add.unity3d"
+    ],
+    "Art/android/": [
+      "h/*{hero_id}*.unity3d",
+      "f/*{hero_id}*.unity3d",
+      "m/*{hero_id}*.unity3d",
+      "s/*{hero_id}*.unity3d",
+      "*{hero_id}*.unity3d"
+    ],
+    "Audio/android/": [
+      "sfx_{hero_id}*.2021.bnk",
+      "vo_{hero_id}*.2021.bnk",
+      "show_vo_{hero_id}*.2021.bnk",
+      "BattleMessage_{hero_id}*.2021.bnk"
+    ]
+  },
+  "source": "workspace/ui_hero_list.txt",
+  "notes": [
+    "Hero IDs 01-99 use 2-digit zero-padded IDs in UI/android/Hero<ID><skin>_add.unity3d (e.g., Miya = 01 -> Hero012_add.unity3d, NOT 101).",
+    "Hero IDs 100-135 use 3-digit IDs in UI/android/Hero<ID><skin>_add.unity3d (e.g., Yve = 101 -> Hero1011_add.unity3d).",
+    "6-digit Hero10<XX><skin>_add.unity3d files (135 files across 53 heroes) represent extended/skin>=10 assets for 2-digit heroes 01-99.",
+    "42 files are flagged in needs_verification for Texture2D PNG inspection via extract_bundle before assigning hero_id."
+  ],
+  "heroes": {
+    "miya": {
+      "id": "01",
+      "display_name": "Miya",
+      "aliases": [
+        "miya",
+        "01",
+        "1"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero0115_add.unity3d",
+          "Hero012_add.unity3d",
+          "Hero013_add.unity3d",
+          "Hero100110_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_011.2021.bnk",
+          "vo_011.2021.bnk",
+          "show_vo_011.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 5
+    },
+    "balmond": {
+      "id": "02",
+      "display_name": "Balmond",
+      "aliases": [
+        "balmond",
+        "02",
+        "2"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero022_add.unity3d",
+          "Hero023_add.unity3d",
+          "Hero024_add.unity3d",
+          "Hero100210_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_021.2021.bnk",
+          "vo_021.2021.bnk",
+          "show_vo_021.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "saber": {
+      "id": "03",
+      "display_name": "Saber",
+      "aliases": [
+        "saber",
+        "03",
+        "3"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero032_add.unity3d",
+          "Hero033_add.unity3d",
+          "Hero034_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_031.2021.bnk",
+          "vo_031.2021.bnk",
+          "show_vo_031.2021.bnk"
+        ]
+      }
+    },
+    "alice": {
+      "id": "04",
+      "display_name": "Alice",
+      "aliases": [
+        "alice",
+        "04",
+        "4"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero041_add.unity3d",
+          "Hero042_add.unity3d",
+          "Hero043_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_041.2021.bnk",
+          "vo_041.2021.bnk",
+          "show_vo_041.2021.bnk"
+        ]
+      }
+    },
+    "nana": {
+      "id": "05",
+      "display_name": "Nana",
+      "aliases": [
+        "nana",
+        "05",
+        "5"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero051_add.unity3d",
+          "Hero052_add.unity3d",
+          "Hero053_add.unity3d",
+          "Hero100510_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_051.2021.bnk",
+          "vo_051.2021.bnk",
+          "show_vo_051.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "tigreal": {
+      "id": "06",
+      "display_name": "Tigreal",
+      "aliases": [
+        "tigreal",
+        "06",
+        "6"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero061_add.unity3d",
+          "Hero062_add.unity3d",
+          "Hero063_add.unity3d",
+          "Hero100610_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_061.2021.bnk",
+          "vo_061.2021.bnk",
+          "show_vo_061.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "alucard": {
+      "id": "07",
+      "display_name": "Alucard",
+      "aliases": [
+        "alucard",
+        "07",
+        "7"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero0710_add.unity3d",
+          "Hero072_add.unity3d",
+          "Hero073_add.unity3d",
+          "Hero100710_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_071.2021.bnk",
+          "vo_071.2021.bnk",
+          "show_vo_071.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "karina": {
+      "id": "08",
+      "display_name": "Karina",
+      "aliases": [
+        "karina",
+        "08",
+        "8"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero081_add.unity3d",
+          "Hero082_add.unity3d",
+          "Hero083_add.unity3d",
+          "Hero100810_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_081.2021.bnk",
+          "vo_081.2021.bnk",
+          "show_vo_081.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "akai": {
+      "id": "09",
+      "display_name": "Akai",
+      "aliases": [
+        "akai",
+        "09",
+        "9"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero091_add.unity3d",
+          "Hero092_add.unity3d",
+          "Hero093_add.unity3d",
+          "Hero100910_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_091.2021.bnk",
+          "vo_091.2021.bnk",
+          "show_vo_091.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "franco": {
+      "id": "10",
+      "display_name": "Franco",
+      "aliases": [
+        "franco",
+        "10"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero101_add.unity3d",
+          "Hero102_add.unity3d",
+          "Hero103_add.unity3d",
+          "Hero101010_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_101.2021.bnk",
+          "vo_101.2021.bnk",
+          "show_vo_101.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "bane": {
+      "id": "11",
+      "display_name": "Bane",
+      "aliases": [
+        "bane",
+        "11"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero111_add.unity3d",
+          "Hero112_add.unity3d",
+          "Hero113_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_111.2021.bnk",
+          "vo_111.2021.bnk",
+          "show_vo_111.2021.bnk"
+        ]
+      }
+    },
+    "bruno": {
+      "id": "12",
+      "display_name": "Bruno",
+      "aliases": [
+        "bruno",
+        "12"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero121_add.unity3d",
+          "Hero122_add.unity3d",
+          "Hero123_add.unity3d",
+          "Hero101211_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_121.2021.bnk",
+          "vo_121.2021.bnk",
+          "show_vo_121.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "clint": {
+      "id": "13",
+      "display_name": "Clint",
+      "aliases": [
+        "clint",
+        "13"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero131_add.unity3d",
+          "Hero132_add.unity3d",
+          "Hero133_add.unity3d",
+          "Hero101310_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_131.2021.bnk",
+          "vo_131.2021.bnk",
+          "show_vo_131.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 4
+    },
+    "rafaela": {
+      "id": "14",
+      "display_name": "Rafaela",
+      "aliases": [
+        "rafaela",
+        "14"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero141_add.unity3d",
+          "Hero142_add.unity3d",
+          "Hero143_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_141.2021.bnk",
+          "vo_141.2021.bnk",
+          "show_vo_141.2021.bnk"
+        ]
+      }
+    },
+    "eudora": {
+      "id": "15",
+      "display_name": "Eudora",
+      "aliases": [
+        "eudora",
+        "15"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero151_add.unity3d",
+          "Hero152_add.unity3d",
+          "Hero153_add.unity3d",
+          "Hero101510_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_151.2021.bnk",
+          "vo_151.2021.bnk",
+          "show_vo_151.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "zilong": {
+      "id": "16",
+      "display_name": "Zilong",
+      "aliases": [
+        "zilong",
+        "16"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero162_add.unity3d",
+          "Hero163_add.unity3d",
+          "Hero164_add.unity3d",
+          "Hero101610_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_161.2021.bnk",
+          "vo_161.2021.bnk",
+          "show_vo_161.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 5
+    },
+    "fanny": {
+      "id": "17",
+      "display_name": "Fanny",
+      "aliases": [
+        "fanny",
+        "17"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero171_add.unity3d",
+          "Hero172_add.unity3d",
+          "Hero173_add.unity3d",
+          "Hero101710_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_171.2021.bnk",
+          "vo_171.2021.bnk",
+          "show_vo_171.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 5
+    },
+    "layla": {
+      "id": "18",
+      "display_name": "Layla",
+      "aliases": [
+        "layla",
+        "18"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero182_add.unity3d",
+          "Hero183_add.unity3d",
+          "Hero184_add.unity3d",
+          "Hero101810_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_181.2021.bnk",
+          "vo_181.2021.bnk",
+          "show_vo_181.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 4
+    },
+    "minotaur": {
+      "id": "19",
+      "display_name": "Minotaur",
+      "aliases": [
+        "minotaur",
+        "19"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero191_add.unity3d",
+          "Hero192_add.unity3d",
+          "Hero193_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_191.2021.bnk",
+          "vo_191.2021.bnk",
+          "show_vo_191.2021.bnk"
+        ]
+      }
+    },
+    "lolita": {
+      "id": "20",
+      "display_name": "Lolita",
+      "aliases": [
+        "lolita",
+        "20"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero201_add.unity3d",
+          "Hero202_add.unity3d",
+          "Hero203_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_201.2021.bnk",
+          "vo_201.2021.bnk",
+          "show_vo_201.2021.bnk"
+        ]
+      }
+    },
+    "hayabusa": {
+      "id": "21",
+      "display_name": "Hayabusa",
+      "aliases": [
+        "hayabusa",
+        "21"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero211_add.unity3d",
+          "Hero212_add.unity3d",
+          "Hero213_add.unity3d",
+          "Hero102110_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_211.2021.bnk",
+          "vo_211.2021.bnk",
+          "show_vo_211.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "freya": {
+      "id": "22",
+      "display_name": "Freya",
+      "aliases": [
+        "freya",
+        "22"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero221_add.unity3d",
+          "Hero222_add.unity3d",
+          "Hero223_add.unity3d",
+          "Hero102210_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_221.2021.bnk",
+          "vo_221.2021.bnk",
+          "show_vo_221.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 4
+    },
+    "gord": {
+      "id": "23",
+      "display_name": "Gord",
+      "aliases": [
+        "gord",
+        "23"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero231_add.unity3d",
+          "Hero232_add.unity3d",
+          "Hero233_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_231.2021.bnk",
+          "vo_231.2021.bnk",
+          "show_vo_231.2021.bnk"
+        ]
+      }
+    },
+    "natalia": {
+      "id": "24",
+      "display_name": "Natalia",
+      "aliases": [
+        "natalia",
+        "24"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero241_add.unity3d",
+          "Hero242_add.unity3d",
+          "Hero243_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_241.2021.bnk",
+          "vo_241.2021.bnk",
+          "show_vo_241.2021.bnk"
+        ]
+      }
+    },
+    "kagura": {
+      "id": "25",
+      "display_name": "Kagura",
+      "aliases": [
+        "kagura",
+        "25"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero251_add.unity3d",
+          "Hero252_add.unity3d",
+          "Hero253_add.unity3d",
+          "Hero102510_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_251.2021.bnk",
+          "vo_251.2021.bnk",
+          "show_vo_251.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "chou": {
+      "id": "26",
+      "display_name": "Chou",
+      "aliases": [
+        "chou",
+        "26"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero261_add.unity3d",
+          "Hero262_add.unity3d",
+          "Hero263_add.unity3d",
+          "Hero102610_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_261.2021.bnk",
+          "vo_261.2021.bnk",
+          "show_vo_261.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 6
+    },
+    "sun": {
+      "id": "27",
+      "display_name": "Sun",
+      "aliases": [
+        "sun",
+        "27"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero271_add.unity3d",
+          "Hero272_add.unity3d",
+          "Hero273_add.unity3d",
+          "Hero102710_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_271.2021.bnk",
+          "vo_271.2021.bnk",
+          "show_vo_271.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "alpha": {
+      "id": "28",
+      "display_name": "Alpha",
+      "aliases": [
+        "alpha",
+        "28"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero281_add.unity3d",
+          "Hero282_add.unity3d",
+          "Hero283_add.unity3d",
+          "Hero102810_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_281.2021.bnk",
+          "vo_281.2021.bnk",
+          "show_vo_281.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "ruby": {
+      "id": "29",
+      "display_name": "Ruby",
+      "aliases": [
+        "ruby",
+        "29"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero291_add.unity3d",
+          "Hero292_add.unity3d",
+          "Hero293_add.unity3d",
+          "Hero102910_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_291.2021.bnk",
+          "vo_291.2021.bnk",
+          "show_vo_291.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "yi_sun_shin": {
+      "id": "30",
+      "display_name": "Yi Sun-shin",
+      "aliases": [
+        "yi_sun_shin",
+        "yi sun-shin",
+        "30"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero301_add.unity3d",
+          "Hero302_add.unity3d",
+          "Hero303_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_301.2021.bnk",
+          "vo_301.2021.bnk",
+          "show_vo_301.2021.bnk"
+        ]
+      }
+    },
+    "moskov": {
+      "id": "31",
+      "display_name": "Moskov",
+      "aliases": [
+        "moskov",
+        "31"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero311_add.unity3d",
+          "Hero312_add.unity3d",
+          "Hero313_add.unity3d",
+          "Hero103110_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_311.2021.bnk",
+          "vo_311.2021.bnk",
+          "show_vo_311.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "johnson": {
+      "id": "32",
+      "display_name": "Johnson",
+      "aliases": [
+        "johnson",
+        "32"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero321_add.unity3d",
+          "Hero322_add.unity3d",
+          "Hero323_add.unity3d",
+          "Hero103210_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_321.2021.bnk",
+          "vo_321.2021.bnk",
+          "show_vo_321.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "cyclops": {
+      "id": "33",
+      "display_name": "Cyclops",
+      "aliases": [
+        "cyclops",
+        "33"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero331_add.unity3d",
+          "Hero332_add.unity3d",
+          "Hero333_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_331.2021.bnk",
+          "vo_331.2021.bnk",
+          "show_vo_331.2021.bnk"
+        ]
+      }
+    },
+    "estes": {
+      "id": "34",
+      "display_name": "Estes",
+      "aliases": [
+        "estes",
+        "34"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero341_add.unity3d",
+          "Hero342_add.unity3d",
+          "Hero343_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_341.2021.bnk",
+          "vo_341.2021.bnk",
+          "show_vo_341.2021.bnk"
+        ]
+      }
+    },
+    "hilda": {
+      "id": "35",
+      "display_name": "Hilda",
+      "aliases": [
+        "hilda",
+        "35"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero352_add.unity3d",
+          "Hero353_add.unity3d",
+          "Hero354_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_351.2021.bnk",
+          "vo_351.2021.bnk",
+          "show_vo_351.2021.bnk"
+        ]
+      }
+    },
+    "aurora": {
+      "id": "36",
+      "display_name": "Aurora",
+      "aliases": [
+        "aurora",
+        "36"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero362_add.unity3d",
+          "Hero363_add.unity3d",
+          "Hero364_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_361.2021.bnk",
+          "vo_361.2021.bnk",
+          "show_vo_361.2021.bnk"
+        ]
+      }
+    },
+    "lapu_lapu": {
+      "id": "37",
+      "display_name": "Lapu-Lapu",
+      "aliases": [
+        "lapu_lapu",
+        "lapu-lapu",
+        "37"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero371_add.unity3d",
+          "Hero372_add.unity3d",
+          "Hero373_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_371.2021.bnk",
+          "vo_371.2021.bnk",
+          "show_vo_371.2021.bnk"
+        ]
+      }
+    },
+    "vexana": {
+      "id": "38",
+      "display_name": "Vexana",
+      "aliases": [
+        "vexana",
+        "38"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero382_add.unity3d",
+          "Hero383_add.unity3d",
+          "Hero384_add.unity3d",
+          "Hero103810_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_381.2021.bnk",
+          "vo_381.2021.bnk",
+          "show_vo_381.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "roger": {
+      "id": "39",
+      "display_name": "Roger",
+      "aliases": [
+        "roger",
+        "39"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero391_add.unity3d",
+          "Hero392_add.unity3d",
+          "Hero393_add.unity3d",
+          "Hero103910_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_391.2021.bnk",
+          "vo_391.2021.bnk",
+          "show_vo_391.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "karrie": {
+      "id": "40",
+      "display_name": "Karrie",
+      "aliases": [
+        "karrie",
+        "40"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero401_add.unity3d",
+          "Hero402_add.unity3d",
+          "Hero403_add.unity3d",
+          "Hero104010_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_401.2021.bnk",
+          "vo_401.2021.bnk",
+          "show_vo_401.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "gatotkaca": {
+      "id": "41",
+      "display_name": "Gatotkaca",
+      "aliases": [
+        "gatotkaca",
+        "41"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero411_add.unity3d",
+          "Hero412_add.unity3d",
+          "Hero413_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_411.2021.bnk",
+          "vo_411.2021.bnk",
+          "show_vo_411.2021.bnk"
+        ]
+      }
+    },
+    "harley": {
+      "id": "42",
+      "display_name": "Harley",
+      "aliases": [
+        "harley",
+        "42"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero421_add.unity3d",
+          "Hero422_add.unity3d",
+          "Hero423_add.unity3d",
+          "Hero104210_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_421.2021.bnk",
+          "vo_421.2021.bnk",
+          "show_vo_421.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "irithel": {
+      "id": "43",
+      "display_name": "Irithel",
+      "aliases": [
+        "irithel",
+        "43"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero431_add.unity3d",
+          "Hero432_add.unity3d",
+          "Hero433_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_431.2021.bnk",
+          "vo_431.2021.bnk",
+          "show_vo_431.2021.bnk"
+        ]
+      }
+    },
+    "grock": {
+      "id": "44",
+      "display_name": "Grock",
+      "aliases": [
+        "grock",
+        "44"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero441_add.unity3d",
+          "Hero442_add.unity3d",
+          "Hero443_add.unity3d",
+          "Hero104411_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_441.2021.bnk",
+          "vo_441.2021.bnk",
+          "show_vo_441.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "argus": {
+      "id": "45",
+      "display_name": "Argus",
+      "aliases": [
+        "argus",
+        "45"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero451_add.unity3d",
+          "Hero452_add.unity3d",
+          "Hero453_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_451.2021.bnk",
+          "vo_451.2021.bnk",
+          "show_vo_451.2021.bnk"
+        ]
+      }
+    },
+    "odette": {
+      "id": "46",
+      "display_name": "Odette",
+      "aliases": [
+        "odette",
+        "46"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero461_add.unity3d",
+          "Hero462_add.unity3d",
+          "Hero463_add.unity3d",
+          "Hero104610_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_461.2021.bnk",
+          "vo_461.2021.bnk",
+          "show_vo_461.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "lancelot": {
+      "id": "47",
+      "display_name": "Lancelot",
+      "aliases": [
+        "lancelot",
+        "47"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero471_add.unity3d",
+          "Hero472_add.unity3d",
+          "Hero473_add.unity3d",
+          "Hero104710_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_471.2021.bnk",
+          "vo_471.2021.bnk",
+          "show_vo_471.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 4
+    },
+    "diggie": {
+      "id": "48",
+      "display_name": "Diggie",
+      "aliases": [
+        "diggie",
+        "48"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero481_add.unity3d",
+          "Hero482_add.unity3d",
+          "Hero483_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_481.2021.bnk",
+          "vo_481.2021.bnk",
+          "show_vo_481.2021.bnk"
+        ]
+      }
+    },
+    "hylos": {
+      "id": "49",
+      "display_name": "Hylos",
+      "aliases": [
+        "hylos",
+        "49"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero491_add.unity3d",
+          "Hero492_add.unity3d",
+          "Hero493_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_491.2021.bnk",
+          "vo_491.2021.bnk",
+          "show_vo_491.2021.bnk"
+        ]
+      }
+    },
+    "zhask": {
+      "id": "50",
+      "display_name": "Zhask",
+      "aliases": [
+        "zhask",
+        "50"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero501_add.unity3d",
+          "Hero502_add.unity3d",
+          "Hero503_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_501.2021.bnk",
+          "vo_501.2021.bnk",
+          "show_vo_501.2021.bnk"
+        ]
+      }
+    },
+    "helcurt": {
+      "id": "51",
+      "display_name": "Helcurt",
+      "aliases": [
+        "helcurt",
+        "51"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero511_add.unity3d",
+          "Hero512_add.unity3d",
+          "Hero513_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_511.2021.bnk",
+          "vo_511.2021.bnk",
+          "show_vo_511.2021.bnk"
+        ]
+      }
+    },
+    "pharsa": {
+      "id": "52",
+      "display_name": "Pharsa",
+      "aliases": [
+        "pharsa",
+        "52"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero521_add.unity3d",
+          "Hero522_add.unity3d",
+          "Hero523_add.unity3d",
+          "Hero105210_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_521.2021.bnk",
+          "vo_521.2021.bnk",
+          "show_vo_521.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "lesley": {
+      "id": "53",
+      "display_name": "Lesley",
+      "aliases": [
+        "lesley",
+        "53"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero531_add.unity3d",
+          "Hero532_add.unity3d",
+          "Hero533_add.unity3d",
+          "Hero105310_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_531.2021.bnk",
+          "vo_531.2021.bnk",
+          "show_vo_531.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 5
+    },
+    "jawhead": {
+      "id": "54",
+      "display_name": "Jawhead",
+      "aliases": [
+        "jawhead",
+        "54"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero541_add.unity3d",
+          "Hero542_add.unity3d",
+          "Hero543_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_541.2021.bnk",
+          "vo_541.2021.bnk",
+          "show_vo_541.2021.bnk"
+        ]
+      }
+    },
+    "angela": {
+      "id": "55",
+      "display_name": "Angela",
+      "aliases": [
+        "angela",
+        "55"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero551_add.unity3d",
+          "Hero552_add.unity3d",
+          "Hero553_add.unity3d",
+          "Hero105510_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_551.2021.bnk",
+          "vo_551.2021.bnk",
+          "show_vo_551.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "gusion": {
+      "id": "56",
+      "display_name": "Gusion",
+      "aliases": [
+        "gusion",
+        "56"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero561_add.unity3d",
+          "Hero562_add.unity3d",
+          "Hero563_add.unity3d",
+          "Hero105610_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_561.2021.bnk",
+          "vo_561.2021.bnk",
+          "show_vo_561.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 5
+    },
+    "valir": {
+      "id": "57",
+      "display_name": "Valir",
+      "aliases": [
+        "valir",
+        "57"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero571_add.unity3d",
+          "Hero572_add.unity3d",
+          "Hero573_add.unity3d",
+          "Hero105710_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_571.2021.bnk",
+          "vo_571.2021.bnk",
+          "show_vo_571.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "martis": {
+      "id": "58",
+      "display_name": "Martis",
+      "aliases": [
+        "martis",
+        "58"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero581_add.unity3d",
+          "Hero582_add.unity3d",
+          "Hero583_add.unity3d",
+          "Hero105810_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_581.2021.bnk",
+          "vo_581.2021.bnk",
+          "show_vo_581.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "uranus": {
+      "id": "59",
+      "display_name": "Uranus",
+      "aliases": [
+        "uranus",
+        "59"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero591_add.unity3d",
+          "Hero592_add.unity3d",
+          "Hero593_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_591.2021.bnk",
+          "vo_591.2021.bnk",
+          "show_vo_591.2021.bnk"
+        ]
+      }
+    },
+    "hanabi": {
+      "id": "60",
+      "display_name": "Hanabi",
+      "aliases": [
+        "hanabi",
+        "60"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero602_add.unity3d",
+          "Hero603_add.unity3d",
+          "Hero604_add.unity3d",
+          "Hero106010_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_601.2021.bnk",
+          "vo_601.2021.bnk",
+          "show_vo_601.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 4
+    },
+    "change": {
+      "id": "61",
+      "display_name": "Chang'e",
+      "aliases": [
+        "change",
+        "chang'e",
+        "61"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero611_add.unity3d",
+          "Hero612_add.unity3d",
+          "Hero613_add.unity3d",
+          "Hero106110_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_611.2021.bnk",
+          "vo_611.2021.bnk",
+          "show_vo_611.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "kaja": {
+      "id": "62",
+      "display_name": "Kaja",
+      "aliases": [
+        "kaja",
+        "62"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero621_add.unity3d",
+          "Hero622_add.unity3d",
+          "Hero623_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_621.2021.bnk",
+          "vo_621.2021.bnk",
+          "show_vo_621.2021.bnk"
+        ]
+      }
+    },
+    "selena": {
+      "id": "63",
+      "display_name": "Selena",
+      "aliases": [
+        "selena",
+        "63"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero631_add.unity3d",
+          "Hero632_add.unity3d",
+          "Hero633_add.unity3d",
+          "Hero106310_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_631.2021.bnk",
+          "vo_631.2021.bnk",
+          "show_vo_631.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "aldous": {
+      "id": "64",
+      "display_name": "Aldous",
+      "aliases": [
+        "aldous",
+        "64"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero641_add.unity3d",
+          "Hero642_add.unity3d",
+          "Hero643_add.unity3d",
+          "Hero106410_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_641.2021.bnk",
+          "vo_641.2021.bnk",
+          "show_vo_641.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "claude": {
+      "id": "65",
+      "display_name": "Claude",
+      "aliases": [
+        "claude",
+        "65"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero651_add.unity3d",
+          "Hero652_add.unity3d",
+          "Hero653_add.unity3d",
+          "Hero106510_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_651.2021.bnk",
+          "vo_651.2021.bnk",
+          "show_vo_651.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 3
+    },
+    "vale": {
+      "id": "66",
+      "display_name": "Vale",
+      "aliases": [
+        "vale",
+        "66"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero661_add.unity3d",
+          "Hero662_add.unity3d",
+          "Hero663_add.unity3d",
+          "Hero106610_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_661.2021.bnk",
+          "vo_661.2021.bnk",
+          "show_vo_661.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "leomord": {
+      "id": "67",
+      "display_name": "Leomord",
+      "aliases": [
+        "leomord",
+        "67"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero671_add.unity3d",
+          "Hero672_add.unity3d",
+          "Hero673_add.unity3d",
+          "Hero106710_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_671.2021.bnk",
+          "vo_671.2021.bnk",
+          "show_vo_671.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "lunox": {
+      "id": "68",
+      "display_name": "Lunox",
+      "aliases": [
+        "lunox",
+        "68"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero681_add.unity3d",
+          "Hero682_add.unity3d",
+          "Hero683_add.unity3d",
+          "Hero106810_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_681.2021.bnk",
+          "vo_681.2021.bnk",
+          "show_vo_681.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "hanzo": {
+      "id": "69",
+      "display_name": "Hanzo",
+      "aliases": [
+        "hanzo",
+        "69"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero691_add.unity3d",
+          "Hero692_add.unity3d",
+          "Hero693_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_691.2021.bnk",
+          "vo_691.2021.bnk",
+          "show_vo_691.2021.bnk"
+        ]
+      }
+    },
+    "belerick": {
+      "id": "70",
+      "display_name": "Belerick",
+      "aliases": [
+        "belerick",
+        "70"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero701_add.unity3d",
+          "Hero702_add.unity3d",
+          "Hero703_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_701.2021.bnk",
+          "vo_701.2021.bnk",
+          "show_vo_701.2021.bnk"
+        ]
+      }
+    },
+    "kimmy": {
+      "id": "71",
+      "display_name": "Kimmy",
+      "aliases": [
+        "kimmy",
+        "71"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero711_add.unity3d",
+          "Hero712_add.unity3d",
+          "Hero713_add.unity3d",
+          "Hero107110_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_711.2021.bnk",
+          "vo_711.2021.bnk",
+          "show_vo_711.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "thamuz": {
+      "id": "72",
+      "display_name": "Thamuz",
+      "aliases": [
+        "thamuz",
+        "72"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero721_add.unity3d",
+          "Hero722_add.unity3d",
+          "Hero723_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_721.2021.bnk",
+          "vo_721.2021.bnk",
+          "show_vo_721.2021.bnk"
+        ]
+      }
+    },
+    "harith": {
+      "id": "73",
+      "display_name": "Harith",
+      "aliases": [
+        "harith",
+        "73"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero731_add.unity3d",
+          "Hero732_add.unity3d",
+          "Hero733_add.unity3d",
+          "Hero107311_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_731.2021.bnk",
+          "vo_731.2021.bnk",
+          "show_vo_731.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "minsitthar": {
+      "id": "74",
+      "display_name": "Minsitthar",
+      "aliases": [
+        "minsitthar",
+        "74"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero741_add.unity3d",
+          "Hero742_add.unity3d",
+          "Hero743_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_741.2021.bnk",
+          "vo_741.2021.bnk",
+          "show_vo_741.2021.bnk"
+        ]
+      }
+    },
+    "kadita": {
+      "id": "75",
+      "display_name": "Kadita",
+      "aliases": [
+        "kadita",
+        "75"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero751_add.unity3d",
+          "Hero752_add.unity3d",
+          "Hero753_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_751.2021.bnk",
+          "vo_751.2021.bnk",
+          "show_vo_751.2021.bnk"
+        ]
+      }
+    },
+    "faramis": {
+      "id": "76",
+      "display_name": "Faramis",
+      "aliases": [
+        "faramis",
+        "76"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero761_add.unity3d",
+          "Hero762_add.unity3d",
+          "Hero763_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_761.2021.bnk",
+          "vo_761.2021.bnk",
+          "show_vo_761.2021.bnk"
+        ]
+      }
+    },
+    "badang": {
+      "id": "77",
+      "display_name": "Badang",
+      "aliases": [
+        "badang",
+        "77"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero771_add.unity3d",
+          "Hero772_add.unity3d",
+          "Hero773_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_771.2021.bnk",
+          "vo_771.2021.bnk",
+          "show_vo_771.2021.bnk"
+        ]
+      }
+    },
+    "khufra": {
+      "id": "78",
+      "display_name": "Khufra",
+      "aliases": [
+        "khufra",
+        "78"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero781_add.unity3d",
+          "Hero782_add.unity3d",
+          "Hero783_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_781.2021.bnk",
+          "vo_781.2021.bnk",
+          "show_vo_781.2021.bnk"
+        ]
+      }
+    },
+    "granger": {
+      "id": "79",
+      "display_name": "Granger",
+      "aliases": [
+        "granger",
+        "79"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero791_add.unity3d",
+          "Hero792_add.unity3d",
+          "Hero793_add.unity3d",
+          "Hero107910_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_791.2021.bnk",
+          "vo_791.2021.bnk",
+          "show_vo_791.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 4
+    },
+    "guinevere": {
+      "id": "80",
+      "display_name": "Guinevere",
+      "aliases": [
+        "guinevere",
+        "80"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero801_add.unity3d",
+          "Hero802_add.unity3d",
+          "Hero803_add.unity3d",
+          "Hero108010_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_801.2021.bnk",
+          "vo_801.2021.bnk",
+          "show_vo_801.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 4
+    },
+    "esmeralda": {
+      "id": "81",
+      "display_name": "Esmeralda",
+      "aliases": [
+        "esmeralda",
+        "81"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero811_add.unity3d",
+          "Hero812_add.unity3d",
+          "Hero813_add.unity3d",
+          "Hero108110_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_811.2021.bnk",
+          "vo_811.2021.bnk",
+          "show_vo_811.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "terizla": {
+      "id": "82",
+      "display_name": "Terizla",
+      "aliases": [
+        "terizla",
+        "82"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero821_add.unity3d",
+          "Hero822_add.unity3d",
+          "Hero823_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_821.2021.bnk",
+          "vo_821.2021.bnk",
+          "show_vo_821.2021.bnk"
+        ]
+      }
+    },
+    "xborg": {
+      "id": "83",
+      "display_name": "X.Borg",
+      "aliases": [
+        "xborg",
+        "x.borg",
+        "83"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero831_add.unity3d",
+          "Hero832_add.unity3d",
+          "Hero833_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_831.2021.bnk",
+          "vo_831.2021.bnk",
+          "show_vo_831.2021.bnk"
+        ]
+      }
+    },
+    "ling": {
+      "id": "84",
+      "display_name": "Ling",
+      "aliases": [
+        "ling",
+        "84"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero841_add.unity3d",
+          "Hero842_add.unity3d",
+          "Hero843_add.unity3d",
+          "Hero108410_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_841.2021.bnk",
+          "vo_841.2021.bnk",
+          "show_vo_841.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 2
+    },
+    "dyrroth": {
+      "id": "85",
+      "display_name": "Dyrroth",
+      "aliases": [
+        "dyrroth",
+        "85"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero852_add.unity3d",
+          "Hero853_add.unity3d",
+          "Hero854_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_851.2021.bnk",
+          "vo_851.2021.bnk",
+          "show_vo_851.2021.bnk"
+        ]
+      }
+    },
+    "lylia": {
+      "id": "86",
+      "display_name": "Lylia",
+      "aliases": [
+        "lylia",
+        "86"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero861_add.unity3d",
+          "Hero862_add.unity3d",
+          "Hero863_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_861.2021.bnk",
+          "vo_861.2021.bnk",
+          "show_vo_861.2021.bnk"
+        ]
+      }
+    },
+    "baxia": {
+      "id": "87",
+      "display_name": "Baxia",
+      "aliases": [
+        "baxia",
+        "87"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero871_add.unity3d",
+          "Hero872_add.unity3d",
+          "Hero873_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_871.2021.bnk",
+          "vo_871.2021.bnk",
+          "show_vo_871.2021.bnk"
+        ]
+      }
+    },
+    "masha": {
+      "id": "88",
+      "display_name": "Masha",
+      "aliases": [
+        "masha",
+        "88"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero881_add.unity3d",
+          "Hero882_add.unity3d",
+          "Hero883_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_881.2021.bnk",
+          "vo_881.2021.bnk",
+          "show_vo_881.2021.bnk"
+        ]
+      }
+    },
+    "wanwan": {
+      "id": "89",
+      "display_name": "Wanwan",
+      "aliases": [
+        "wanwan",
+        "89"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero891_add.unity3d",
+          "Hero892_add.unity3d",
+          "Hero893_add.unity3d",
+          "Hero108910_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_891.2021.bnk",
+          "vo_891.2021.bnk",
+          "show_vo_891.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "silvanna": {
+      "id": "90",
+      "display_name": "Silvanna",
+      "aliases": [
+        "silvanna",
+        "90"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero901_add.unity3d",
+          "Hero902_add.unity3d",
+          "Hero903_add.unity3d",
+          "Hero109010_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_901.2021.bnk",
+          "vo_901.2021.bnk",
+          "show_vo_901.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "carmilla": {
+      "id": "91",
+      "display_name": "Carmilla",
+      "aliases": [
+        "carmilla",
+        "91"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero911_add.unity3d",
+          "Hero912_add.unity3d",
+          "Hero913_add.unity3d",
+          "Hero109110_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_911.2021.bnk",
+          "vo_911.2021.bnk",
+          "show_vo_911.2021.bnk"
+        ]
+      },
+      "ui_extended_10x_count": 1
+    },
+    "cecilion": {
+      "id": "92",
+      "display_name": "Cecilion",
+      "aliases": [
+        "cecilion",
+        "92"
+      ],
+      "ui_bundle_count": 5,
+      "sample_files": {
+        "UI/android/": [
+          "Hero921_add.unity3d",
+          "Hero922_add.unity3d",
+          "Hero923_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_921.2021.bnk",
+          "vo_921.2021.bnk",
+          "show_vo_921.2021.bnk"
+        ]
+      }
+    },
+    "atlas": {
+      "id": "93",
+      "display_name": "Atlas",
+      "aliases": [
+        "atlas",
+        "93"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero931_add.unity3d",
+          "Hero932_add.unity3d",
+          "Hero933_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_931.2021.bnk",
+          "vo_931.2021.bnk",
+          "show_vo_931.2021.bnk"
+        ]
+      }
+    },
+    "popol_and_kupa": {
+      "id": "94",
+      "display_name": "Popol and Kupa",
+      "aliases": [
+        "popol_and_kupa",
+        "popol and kupa",
+        "94"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero941_add.unity3d",
+          "Hero942_add.unity3d",
+          "Hero943_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_941.2021.bnk",
+          "vo_941.2021.bnk",
+          "show_vo_941.2021.bnk"
+        ]
+      }
+    },
+    "yu_zhong": {
+      "id": "95",
+      "display_name": "Yu Zhong",
+      "aliases": [
+        "yu_zhong",
+        "yu zhong",
+        "95"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero951_add.unity3d",
+          "Hero952_add.unity3d",
+          "Hero953_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_951.2021.bnk",
+          "vo_951.2021.bnk",
+          "show_vo_951.2021.bnk"
+        ]
+      }
+    },
+    "luo_yi": {
+      "id": "96",
+      "display_name": "Luo Yi",
+      "aliases": [
+        "luo_yi",
+        "luo yi",
+        "96"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero961_add.unity3d",
+          "Hero962_add.unity3d",
+          "Hero963_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_961.2021.bnk",
+          "vo_961.2021.bnk",
+          "show_vo_961.2021.bnk"
+        ]
+      }
+    },
+    "benedetta": {
+      "id": "97",
+      "display_name": "Benedetta",
+      "aliases": [
+        "benedetta",
+        "97"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero971_add.unity3d",
+          "Hero972_add.unity3d",
+          "Hero973_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_971.2021.bnk",
+          "vo_971.2021.bnk",
+          "show_vo_971.2021.bnk"
+        ]
+      }
+    },
+    "khaleed": {
+      "id": "98",
+      "display_name": "Khaleed",
+      "aliases": [
+        "khaleed",
+        "98"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero981_add.unity3d",
+          "Hero982_add.unity3d",
+          "Hero983_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_981.2021.bnk",
+          "vo_981.2021.bnk",
+          "show_vo_981.2021.bnk"
+        ]
+      }
+    },
+    "barats": {
+      "id": "99",
+      "display_name": "Barats",
+      "aliases": [
+        "barats",
+        "99"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero991_add.unity3d",
+          "Hero992_add.unity3d",
+          "Hero993_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_991.2021.bnk",
+          "vo_991.2021.bnk",
+          "show_vo_991.2021.bnk"
+        ]
+      }
+    },
+    "brody": {
+      "id": "100",
+      "display_name": "Brody",
+      "aliases": [
+        "brody",
+        "100"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1001_add.unity3d",
+          "Hero1002_add.unity3d",
+          "Hero1003_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1001.2021.bnk",
+          "vo_1001.2021.bnk",
+          "show_vo_1001.2021.bnk"
+        ]
+      }
+    },
+    "yve": {
+      "id": "101",
+      "display_name": "Yve",
+      "aliases": [
+        "yve",
+        "101"
+      ],
+      "ui_bundle_count": 4,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1011_add.unity3d",
+          "Hero1012_add.unity3d",
+          "Hero1013_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1011.2021.bnk",
+          "vo_1011.2021.bnk",
+          "show_vo_1011.2021.bnk"
+        ]
+      }
+    },
+    "mathilda": {
+      "id": "102",
+      "display_name": "Mathilda",
+      "aliases": [
+        "mathilda",
+        "102"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1021_add.unity3d",
+          "Hero1022_add.unity3d",
+          "Hero1023_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1021.2021.bnk",
+          "vo_1021.2021.bnk",
+          "show_vo_1021.2021.bnk"
+        ]
+      }
+    },
+    "paquito": {
+      "id": "103",
+      "display_name": "Paquito",
+      "aliases": [
+        "paquito",
+        "103"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1031_add.unity3d",
+          "Hero1032_add.unity3d",
+          "Hero1033_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1031.2021.bnk",
+          "vo_1031.2021.bnk",
+          "show_vo_1031.2021.bnk"
+        ]
+      }
+    },
+    "gloo": {
+      "id": "104",
+      "display_name": "Gloo",
+      "aliases": [
+        "gloo",
+        "104"
+      ],
+      "ui_bundle_count": 5,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1041_add.unity3d",
+          "Hero1042_add.unity3d",
+          "Hero1043_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1041.2021.bnk",
+          "vo_1041.2021.bnk",
+          "show_vo_1041.2021.bnk"
+        ]
+      }
+    },
+    "beatrix": {
+      "id": "105",
+      "display_name": "Beatrix",
+      "aliases": [
+        "beatrix",
+        "105"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1051_add.unity3d",
+          "Hero1052_add.unity3d",
+          "Hero1053_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1051.2021.bnk",
+          "vo_1051.2021.bnk",
+          "show_vo_1051.2021.bnk"
+        ]
+      }
+    },
+    "phoveus": {
+      "id": "106",
+      "display_name": "Phoveus",
+      "aliases": [
+        "phoveus",
+        "106"
+      ],
+      "ui_bundle_count": 3,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1061_add.unity3d",
+          "Hero1062_add.unity3d",
+          "Hero1064_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1061.2021.bnk",
+          "vo_1061.2021.bnk",
+          "show_vo_1061.2021.bnk"
+        ]
+      }
+    },
+    "natan": {
+      "id": "107",
+      "display_name": "Natan",
+      "aliases": [
+        "natan",
+        "107"
+      ],
+      "ui_bundle_count": 9,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1071_add.unity3d",
+          "Hero1072_add.unity3d",
+          "Hero1073_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1071.2021.bnk",
+          "vo_1071.2021.bnk",
+          "show_vo_1071.2021.bnk"
+        ]
+      }
+    },
+    "aulus": {
+      "id": "108",
+      "display_name": "Aulus",
+      "aliases": [
+        "aulus",
+        "108"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1081_add.unity3d",
+          "Hero1082_add.unity3d",
+          "Hero1083_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1081.2021.bnk",
+          "vo_1081.2021.bnk",
+          "show_vo_1081.2021.bnk"
+        ]
+      }
+    },
+    "aamon": {
+      "id": "109",
+      "display_name": "Aamon",
+      "aliases": [
+        "aamon",
+        "109"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1091_add.unity3d",
+          "Hero1092_add.unity3d",
+          "Hero1093_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1091.2021.bnk",
+          "vo_1091.2021.bnk",
+          "show_vo_1091.2021.bnk"
+        ]
+      }
+    },
+    "valentina": {
+      "id": "110",
+      "display_name": "Valentina",
+      "aliases": [
+        "valentina",
+        "110"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1101_add.unity3d",
+          "Hero1102_add.unity3d",
+          "Hero1103_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1101.2021.bnk",
+          "vo_1101.2021.bnk",
+          "show_vo_1101.2021.bnk"
+        ]
+      }
+    },
+    "edith": {
+      "id": "111",
+      "display_name": "Edith",
+      "aliases": [
+        "edith",
+        "111"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1111_add.unity3d",
+          "Hero1112_add.unity3d",
+          "Hero1113_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1111.2021.bnk",
+          "vo_1111.2021.bnk",
+          "show_vo_1111.2021.bnk"
+        ]
+      }
+    },
+    "floryn": {
+      "id": "112",
+      "display_name": "Floryn",
+      "aliases": [
+        "floryn",
+        "112"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1121_add.unity3d",
+          "Hero1122_add.unity3d",
+          "Hero1123_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1121.2021.bnk",
+          "vo_1121.2021.bnk",
+          "show_vo_1121.2021.bnk"
+        ]
+      }
+    },
+    "yin": {
+      "id": "113",
+      "display_name": "Yin",
+      "aliases": [
+        "yin",
+        "113"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1131_add.unity3d",
+          "Hero1132_add.unity3d",
+          "Hero1133_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1131.2021.bnk",
+          "vo_1131.2021.bnk",
+          "show_vo_1131.2021.bnk"
+        ]
+      }
+    },
+    "melissa": {
+      "id": "114",
+      "display_name": "Melissa",
+      "aliases": [
+        "melissa",
+        "114"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1141_add.unity3d",
+          "Hero1142_add.unity3d",
+          "Hero1143_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1141.2021.bnk",
+          "vo_1141.2021.bnk",
+          "show_vo_1141.2021.bnk"
+        ]
+      }
+    },
+    "xavier": {
+      "id": "115",
+      "display_name": "Xavier",
+      "aliases": [
+        "xavier",
+        "115"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1151_add.unity3d",
+          "Hero1152_add.unity3d",
+          "Hero1153_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1151.2021.bnk",
+          "vo_1151.2021.bnk",
+          "show_vo_1151.2021.bnk"
+        ]
+      }
+    },
+    "julian": {
+      "id": "116",
+      "display_name": "Julian",
+      "aliases": [
+        "julian",
+        "116"
+      ],
+      "ui_bundle_count": 8,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1161_add.unity3d",
+          "Hero1162_add.unity3d",
+          "Hero1163_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1161.2021.bnk",
+          "vo_1161.2021.bnk",
+          "show_vo_1161.2021.bnk"
+        ]
+      }
+    },
+    "fredrinn": {
+      "id": "117",
+      "display_name": "Fredrinn",
+      "aliases": [
+        "fredrinn",
+        "117"
+      ],
+      "ui_bundle_count": 7,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1171_add.unity3d",
+          "Hero1172_add.unity3d",
+          "Hero1173_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1171.2021.bnk",
+          "vo_1171.2021.bnk",
+          "show_vo_1171.2021.bnk"
+        ]
+      }
+    },
+    "joy": {
+      "id": "118",
+      "display_name": "Joy",
+      "aliases": [
+        "joy",
+        "118"
+      ],
+      "ui_bundle_count": 6,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1181_add.unity3d",
+          "Hero1182_add.unity3d",
+          "Hero1184_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1181.2021.bnk",
+          "vo_1181.2021.bnk",
+          "show_vo_1181.2021.bnk"
+        ]
+      }
+    },
+    "novaria": {
+      "id": "119",
+      "display_name": "Novaria",
+      "aliases": [
+        "novaria",
+        "119"
+      ],
+      "ui_bundle_count": 5,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1191_add.unity3d",
+          "Hero1192_add.unity3d",
+          "Hero1193_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1191.2021.bnk",
+          "vo_1191.2021.bnk",
+          "show_vo_1191.2021.bnk"
+        ]
+      }
+    },
+    "arlott": {
+      "id": "120",
+      "display_name": "Arlott",
+      "aliases": [
+        "arlott",
+        "120"
+      ],
+      "ui_bundle_count": 4,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1201_add.unity3d",
+          "Hero1202_add.unity3d",
+          "Hero1203_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1201.2021.bnk",
+          "vo_1201.2021.bnk",
+          "show_vo_1201.2021.bnk"
+        ]
+      }
+    },
+    "ixia": {
+      "id": "121",
+      "display_name": "Ixia",
+      "aliases": [
+        "ixia",
+        "121"
+      ],
+      "ui_bundle_count": 4,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1211_add.unity3d",
+          "Hero1212_add.unity3d",
+          "Hero1213_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1211.2021.bnk",
+          "vo_1211.2021.bnk",
+          "show_vo_1211.2021.bnk"
+        ]
+      }
+    },
+    "nolan": {
+      "id": "122",
+      "display_name": "Nolan",
+      "aliases": [
+        "nolan",
+        "122"
+      ],
+      "ui_bundle_count": 5,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1221_add.unity3d",
+          "Hero1222_add.unity3d",
+          "Hero1223_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1221.2021.bnk",
+          "vo_1221.2021.bnk",
+          "show_vo_1221.2021.bnk"
+        ]
+      }
+    },
+    "cici": {
+      "id": "123",
+      "display_name": "Cici",
+      "aliases": [
+        "cici",
+        "123"
+      ],
+      "ui_bundle_count": 4,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1231_add.unity3d",
+          "Hero1232_add.unity3d",
+          "Hero1233_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1231.2021.bnk",
+          "vo_1231.2021.bnk",
+          "show_vo_1231.2021.bnk"
+        ]
+      }
+    },
+    "chip": {
+      "id": "124",
+      "display_name": "Chip",
+      "aliases": [
+        "chip",
+        "124"
+      ],
+      "ui_bundle_count": 4,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1241_add.unity3d",
+          "Hero1242_add.unity3d",
+          "Hero1243_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1241.2021.bnk",
+          "vo_1241.2021.bnk",
+          "show_vo_1241.2021.bnk"
+        ]
+      }
+    },
+    "zhuxin": {
+      "id": "125",
+      "display_name": "Zhuxin",
+      "aliases": [
+        "zhuxin",
+        "125"
+      ],
+      "ui_bundle_count": 5,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1251_add.unity3d",
+          "Hero1252_add.unity3d",
+          "Hero1253_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1251.2021.bnk",
+          "vo_1251.2021.bnk",
+          "show_vo_1251.2021.bnk"
+        ]
+      }
+    },
+    "suyou": {
+      "id": "126",
+      "display_name": "Suyou",
+      "aliases": [
+        "suyou",
+        "126"
+      ],
+      "ui_bundle_count": 5,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1261_add.unity3d",
+          "Hero1262_add.unity3d",
+          "Hero1263_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1261.2021.bnk",
+          "vo_1261.2021.bnk",
+          "show_vo_1261.2021.bnk"
+        ]
+      }
+    },
+    "lukas": {
+      "id": "127",
+      "display_name": "Lukas",
+      "aliases": [
+        "lukas",
+        "127"
+      ],
+      "ui_bundle_count": 4,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1271_add.unity3d",
+          "Hero1272_add.unity3d",
+          "Hero1273_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1271.2021.bnk",
+          "vo_1271.2021.bnk",
+          "show_vo_1271.2021.bnk"
+        ]
+      }
+    },
+    "kalea": {
+      "id": "128",
+      "display_name": "Kalea",
+      "aliases": [
+        "kalea",
+        "128"
+      ],
+      "ui_bundle_count": 4,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1281_add.unity3d",
+          "Hero1282_add.unity3d",
+          "Hero1283_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1281.2021.bnk",
+          "vo_1281.2021.bnk",
+          "show_vo_1281.2021.bnk"
+        ]
+      }
+    },
+    "zetian": {
+      "id": "129",
+      "display_name": "Zetian",
+      "aliases": [
+        "zetian",
+        "129"
+      ],
+      "ui_bundle_count": 5,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1291_add.unity3d",
+          "Hero1292_add.unity3d",
+          "Hero1293_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1291.2021.bnk",
+          "vo_1291.2021.bnk",
+          "show_vo_1291.2021.bnk"
+        ]
+      }
+    },
+    "obsidia": {
+      "id": "130",
+      "display_name": "Obsidia",
+      "aliases": [
+        "obsidia",
+        "130"
+      ],
+      "ui_bundle_count": 2,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1301_add.unity3d",
+          "Hero1303_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1301.2021.bnk",
+          "vo_1301.2021.bnk",
+          "show_vo_1301.2021.bnk"
+        ]
+      }
+    },
+    "sora": {
+      "id": "131",
+      "display_name": "Sora",
+      "aliases": [
+        "sora",
+        "131"
+      ],
+      "ui_bundle_count": 1,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1311_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1311.2021.bnk",
+          "vo_1311.2021.bnk",
+          "show_vo_1311.2021.bnk"
+        ]
+      }
+    },
+    "marcel": {
+      "id": "132",
+      "display_name": "Marcel",
+      "aliases": [
+        "marcel",
+        "132"
+      ],
+      "ui_bundle_count": 1,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1321_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1321.2021.bnk",
+          "vo_1321.2021.bnk",
+          "show_vo_1321.2021.bnk"
+        ]
+      }
+    },
+    "hirara": {
+      "id": "133",
+      "display_name": "Hirara",
+      "aliases": [
+        "hirara",
+        "133"
+      ],
+      "ui_bundle_count": 1,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1331_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1331.2021.bnk",
+          "vo_1331.2021.bnk",
+          "show_vo_1331.2021.bnk"
+        ]
+      }
+    },
+    "dori": {
+      "id": "134",
+      "display_name": "Dori",
+      "aliases": [
+        "dori",
+        "134"
+      ],
+      "ui_bundle_count": 1,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1341_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1341.2021.bnk",
+          "vo_1341.2021.bnk",
+          "show_vo_1341.2021.bnk"
+        ]
+      }
+    },
+    "noctis": {
+      "id": "135",
+      "display_name": "Noctis",
+      "aliases": [
+        "noctis",
+        "135"
+      ],
+      "ui_bundle_count": 1,
+      "sample_files": {
+        "UI/android/": [
+          "Hero1351_add.unity3d"
+        ],
+        "Audio/android/": [
+          "sfx_1351.2021.bnk",
+          "vo_1351.2021.bnk",
+          "show_vo_1351.2021.bnk"
+        ]
+      }
+    }
+  },
+  "needs_verification": {
+    "count": 42,
+    "extended_10x_pattern_count": 135,
+    "extended_10x_hero_ids": [
+      "01",
+      "02",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "12",
+      "13",
+      "15",
+      "16",
+      "17",
+      "18",
+      "21",
+      "22",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "31",
+      "32",
+      "38",
+      "39",
+      "40",
+      "42",
+      "44",
+      "46",
+      "47",
+      "52",
+      "53",
+      "55",
+      "56",
+      "57",
+      "58",
+      "60",
+      "61",
+      "63",
+      "64",
+      "65",
+      "66",
+      "67",
+      "68",
+      "71",
+      "73",
+      "79",
+      "80",
+      "81",
+      "84",
+      "89",
+      "90",
+      "91"
+    ],
+    "files": [
+      {
+        "file": "Hero0776_add.unity3d",
+        "reason": "unusual skin digit (e.g. 76 for Alucard or 10/0 ambiguous for Ixia/Bruno); verify texture PNG"
+      },
+      {
+        "file": "Hero10118_add.unity3d",
+        "reason": "checked dump.json locally: texture inside is 'Hero118' (not Miya 01 or Yve 101); verify Hero118.png visually"
+      },
+      {
+        "file": "Hero110310_add.unity3d",
+        "reason": "likely prefix 1 + hero 103 (Paquito) + skin 10/11; verify texture PNG"
+      },
+      {
+        "file": "Hero110311_add.unity3d",
+        "reason": "likely prefix 1 + hero 103 (Paquito) + skin 10/11; verify texture PNG"
+      },
+      {
+        "file": "Hero1210_add.unity3d",
+        "reason": "unusual skin digit (e.g. 76 for Alucard or 10/0 ambiguous for Ixia/Bruno); verify texture PNG"
+      },
+      {
+        "file": "Hero13008_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero13021_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero13046_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero1397_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero14020_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero14038_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero14074_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero14076_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero14294_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero14295_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero14296_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero14297_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero14298_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero1459_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero1546_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero1785_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero1859_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero1959_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero200510_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero2215_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero2301_add.unity3d",
+        "reason": "23xx series (possible special mode/form/alternate ID); verify texture PNG"
+      },
+      {
+        "file": "Hero2304_add.unity3d",
+        "reason": "23xx series (possible special mode/form/alternate ID); verify texture PNG"
+      },
+      {
+        "file": "Hero2311_add.unity3d",
+        "reason": "23xx series (possible special mode/form/alternate ID); verify texture PNG"
+      },
+      {
+        "file": "Hero2321_add.unity3d",
+        "reason": "23xx series (possible special mode/form/alternate ID); verify texture PNG"
+      },
+      {
+        "file": "Hero2331_add.unity3d",
+        "reason": "23xx series (possible special mode/form/alternate ID); verify texture PNG"
+      },
+      {
+        "file": "Hero2341_add.unity3d",
+        "reason": "23xx series (possible special mode/form/alternate ID); verify texture PNG"
+      },
+      {
+        "file": "Hero3112_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero3310_add.unity3d",
+        "reason": "likely 2-digit hero (33/44/54) + skin 10; verify texture PNG"
+      },
+      {
+        "file": "Hero40381_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero4410_add.unity3d",
+        "reason": "likely 2-digit hero (33/44/54) + skin 10; verify texture PNG"
+      },
+      {
+        "file": "Hero5410_add.unity3d",
+        "reason": "likely 2-digit hero (33/44/54) + skin 10; verify texture PNG"
+      },
+      {
+        "file": "Hero60391_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero61026141_add.unity3d",
+        "reason": "8-digit composite ID; verify texture PNG"
+      },
+      {
+        "file": "Hero61080131_add.unity3d",
+        "reason": "8-digit composite ID; verify texture PNG"
+      },
+      {
+        "file": "Hero61103111_add.unity3d",
+        "reason": "8-digit composite ID; verify texture PNG"
+      },
+      {
+        "file": "Hero61104_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      },
+      {
+        "file": "Hero618591_add.unity3d",
+        "reason": "ambiguous/special multi-digit ID; verify texture PNG with extract_bundle"
+      }
+    ]
+  }
+}
