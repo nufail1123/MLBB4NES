@@ -432,10 +432,20 @@ def recolor_textures(dir_path: str, target_hex: str) -> dict[str, Any]:
         alpha = arr[:, :, 3]
 
         hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV).astype(np.float32)
-        hsv[:, :, 0] = target_hue
-        if target_sat_scale > 0:
-            hsv[:, :, 1] = np.clip(hsv[:, :, 1] * (0.5 + 0.5 * target_sat_scale), 0, 255)
-        recolored_rgb = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
+        visible_mask = alpha > 0
+        mean_sat = float(hsv[:, :, 1][visible_mask].mean()) if np.any(visible_mask) else float(hsv[:, :, 1].mean())
+
+        if mean_sat < 15.0:
+            # Fallback multiply/tint for pure-white or grayscale alpha-mask VFX textures
+            target_rgb = np.array([bgr[2], bgr[1], bgr[0]], dtype=np.float32)
+            recolored_rgb = np.clip((rgb.astype(np.float32) / 255.0) * target_rgb, 0, 255).astype(np.uint8)
+            recolor_mode = "multiply_tint"
+        else:
+            hsv[:, :, 0] = target_hue
+            if target_sat_scale > 0:
+                hsv[:, :, 1] = np.clip(hsv[:, :, 1] * (0.5 + 0.5 * target_sat_scale), 0, 255)
+            recolored_rgb = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
+            recolor_mode = "hsv_shift"
 
         out_arr = np.dstack([recolored_rgb, alpha])
         out_img = Image.fromarray(out_arr, mode="RGBA")
@@ -452,6 +462,7 @@ def recolor_textures(dir_path: str, target_hex: str) -> dict[str, Any]:
                 "file": str(img_path),
                 "width": orig_size[0],
                 "height": orig_size[1],
+                "mode": recolor_mode,
             }
         )
 
