@@ -1,25 +1,34 @@
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ToolCategory {
+    Core,
+    Optional,
+}
+
 #[derive(Debug, Clone)]
 pub struct ToolStatus {
     pub name: &'static str,
+    pub category: ToolCategory,
     pub available: bool,
     pub detail: String,
 }
 
 impl ToolStatus {
-    fn found(name: &'static str, detail: String) -> Self {
+    fn found(name: &'static str, category: ToolCategory, detail: String) -> Self {
         Self {
             name,
+            category,
             available: true,
             detail,
         }
     }
 
-    fn missing(name: &'static str) -> Self {
+    fn missing(name: &'static str, category: ToolCategory) -> Self {
         Self {
             name,
+            category,
             available: false,
             detail: "Not found".to_string(),
         }
@@ -28,19 +37,39 @@ impl ToolStatus {
 
 pub fn check_all_tools() -> Vec<ToolStatus> {
     vec![
-        check_tool("adb", &["adb"], &adb_extra_paths(), &["version"]),
-        check_tool("uv", &["uv"], &uv_extra_paths(), &["--version"]),
-        check_tool("ffmpeg", &["ffmpeg"], &ffmpeg_extra_paths(), &["-version"]),
         check_tool(
-            "blender",
-            &["blender"],
-            &blender_extra_paths(),
+            "adb",
+            ToolCategory::Core,
+            &["adb"],
+            &adb_extra_paths(),
+            &["version"],
+        ),
+        check_tool(
+            "uv",
+            ToolCategory::Core,
+            &["uv"],
+            &uv_extra_paths(),
             &["--version"],
         ),
         check_tool(
+            "ffmpeg",
+            ToolCategory::Optional,
+            &["ffmpeg"],
+            &ffmpeg_extra_paths(),
+            &["-version"],
+        ),
+        check_tool(
             "imagemagick",
+            ToolCategory::Optional,
             &["magick", "convert"],
             &imagemagick_extra_paths(),
+            &["--version"],
+        ),
+        check_tool(
+            "blender",
+            ToolCategory::Optional,
+            &["blender"],
+            &blender_extra_paths(),
             &["--version"],
         ),
         check_unity_editor(),
@@ -49,6 +78,7 @@ pub fn check_all_tools() -> Vec<ToolStatus> {
 
 fn check_tool(
     display_name: &'static str,
+    category: ToolCategory,
     bins: &[&str],
     extra_paths: &[PathBuf],
     version_args: &[&str],
@@ -57,7 +87,7 @@ fn check_tool(
         if let Some(path) = find_in_path(bin) {
             let detail = probe_version(&path, version_args)
                 .unwrap_or_else(|| path.to_string_lossy().into_owned());
-            return ToolStatus::found(display_name, detail);
+            return ToolStatus::found(display_name, category, detail);
         }
     }
 
@@ -65,18 +95,19 @@ fn check_tool(
         if is_executable_file(candidate) {
             let detail = probe_version(candidate, version_args)
                 .unwrap_or_else(|| candidate.to_string_lossy().into_owned());
-            return ToolStatus::found(display_name, detail);
+            return ToolStatus::found(display_name, category, detail);
         }
     }
 
-    ToolStatus::missing(display_name)
+    ToolStatus::missing(display_name, category)
 }
 
 fn check_unity_editor() -> ToolStatus {
     const NAME: &str = "Unity Editor";
+    const CAT: ToolCategory = ToolCategory::Optional;
     for bin in &["unity-editor", "unity", "Unity"] {
         if let Some(path) = find_in_path(bin) {
-            return ToolStatus::found(NAME, path.to_string_lossy().into_owned());
+            return ToolStatus::found(NAME, CAT, path.to_string_lossy().into_owned());
         }
     }
 
@@ -100,18 +131,18 @@ fn check_unity_editor() -> ToolStatus {
                 .collect();
             versions.sort_by(|a, b| b.0.cmp(&a.0));
             if let Some((ver, _)) = versions.into_iter().next() {
-                return ToolStatus::found(NAME, ver);
+                return ToolStatus::found(NAME, CAT, ver);
             }
         }
     }
 
     for candidate in unity_extra_paths() {
         if is_executable_file(&candidate) {
-            return ToolStatus::found(NAME, candidate.to_string_lossy().into_owned());
+            return ToolStatus::found(NAME, CAT, candidate.to_string_lossy().into_owned());
         }
     }
 
-    ToolStatus::missing(NAME)
+    ToolStatus::missing(NAME, CAT)
 }
 
 fn find_in_path(bin: &str) -> Option<PathBuf> {

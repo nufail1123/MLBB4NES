@@ -13,6 +13,7 @@ pub enum LogStream {
     Stdout,
     Stderr,
     System,
+    Info,
 }
 
 #[derive(Debug, Clone)]
@@ -25,6 +26,13 @@ impl LogEvent {
     pub fn system(line: impl Into<String>) -> Self {
         Self {
             stream: LogStream::System,
+            line: line.into(),
+        }
+    }
+
+    pub fn info(line: impl Into<String>) -> Self {
+        Self {
+            stream: LogStream::Info,
             line: line.into(),
         }
     }

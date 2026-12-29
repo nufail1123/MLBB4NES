@@ -7,7 +7,7 @@ use gpui::{
 use tokio::runtime::Runtime;
 use tokio::sync::mpsc;
 
-use crate::env_check::{ToolStatus, check_all_tools};
+use crate::env_check::{ToolCategory, ToolStatus, check_all_tools};
 use crate::mcp_config::{generate_mcp_config_json, resolve_mcp_tools_dir};
 use crate::runner::{LogEvent, LogStream, run_mcp_probe};
 
@@ -24,7 +24,9 @@ const TEXT_PRIMARY: u32 = 0xe8edf5;
 const TEXT_MUTED: u32 = 0x8e99ad;
 const STATUS_OK: u32 = 0x22c55e;
 const STATUS_MISSING: u32 = 0xef4444;
+const STATUS_OPTIONAL_MISSING: u32 = 0x64748b;
 const LOG_SYS: u32 = 0x60a5fa;
+const LOG_INFO: u32 = 0x94a3b8;
 const LOG_OUT: u32 = 0xdbe3f0;
 const LOG_ERR: u32 = 0xf87171;
 
@@ -54,23 +56,59 @@ pub struct HarnessApp {
     logs: Vec<LogEvent>,
     is_running: bool,
     copied_notice: bool,
+    show_advanced_tools: bool,
+}
+
+fn push_env_summary_logs(logs: &mut Vec<LogEvent>, tools: &[ToolStatus]) {
+    let core: Vec<&ToolStatus> = tools
+        .iter()
+        .filter(|t| t.category == ToolCategory::Core)
+        .collect();
+    let optional: Vec<&ToolStatus> = tools
+        .iter()
+        .filter(|t| t.category == ToolCategory::Optional)
+        .collect();
+
+    let core_ok = core.iter().filter(|t| t.available).count();
+    let core_names = core
+        .iter()
+        .map(|t| t.name)
+        .collect::<Vec<_>>()
+        .join(", ");
+    if core_ok == core.len() {
+        logs.push(LogEvent::system(format!(
+            "Core tools ready: {core_ok}/{} ({core_names})",
+            core.len()
+        )));
+    } else {
+        let missing = core
+            .iter()
+            .filter(|t| !t.available)
+            .map(|t| t.name)
+            .collect::<Vec<_>>()
+            .join(", ");
+        logs.push(LogEvent::stderr(format!(
+            "Core tools missing: {core_ok}/{} (missing: {missing})",
+            core.len()
+        )));
+    }
+
+    let opt_ok = optional.iter().filter(|t| t.available).count();
+    logs.push(LogEvent::info(format!(
+        "Optional tools: {opt_ok}/{} detected",
+        optional.len()
+    )));
 }
 
 impl HarnessApp {
     pub fn new(rt: Arc<Runtime>, cx: &mut Context<Self>) -> Self {
         let tools = check_all_tools();
         let mcp_tools_path = resolve_mcp_tools_dir().to_string_lossy().into_owned();
-        let available_count = tools.iter().filter(|t| t.available).count();
 
-        let logs = vec![
-            LogEvent::system(format!(
-                "Workspace initialized. mcp_tools -> {mcp_tools_path}"
-            )),
-            LogEvent::system(format!(
-                "Environment health check: {available_count}/{} tools detected.",
-                tools.len()
-            )),
-        ];
+        let mut logs = vec![LogEvent::system(format!(
+            "Workspace initialized. mcp_tools -> {mcp_tools_path}"
+        ))];
+        push_env_summary_logs(&mut logs, &tools);
 
         Self {
             rt,
@@ -110,16 +148,18 @@ impl HarnessApp {
             logs,
             is_running: false,
             copied_notice: false,
+            show_advanced_tools: false,
         }
     }
 
     fn refresh_env(&mut self, cx: &mut Context<Self>) {
         self.tools = check_all_tools();
-        let available_count = self.tools.iter().filter(|t| t.available).count();
-        self.logs.push(LogEvent::system(format!(
-            "Environment refreshed: {available_count}/{} tools detected.",
-            self.tools.len()
-        )));
+        push_env_summary_logs(&mut self.logs, &self.tools);
+        cx.notify();
+    }
+
+    fn toggle_advanced_tools(&mut self, cx: &mut Context<Self>) {
+        self.show_advanced_tools = !self.show_advanced_tools;
         cx.notify();
     }
 
@@ -310,52 +350,113 @@ impl HarnessApp {
                             ),
                     ),
             )
-            .child(
-                div()
+            .child({
+                let core_tools: Vec<&ToolStatus> = self
+                    .tools
+                    .iter()
+                    .filter(|t| t.category == ToolCategory::Core)
+                    .collect();
+                let optional_tools: Vec<&ToolStatus> = self
+                    .tools
+                    .iter()
+                    .filter(|t| t.category == ToolCategory::Optional)
+                    .collect();
+                let opt_ok = optional_tools.iter().filter(|t| t.available).count();
+                let toggle_prefix = if self.show_advanced_tools {
+                    "▾"
+                } else {
+                    "▸"
+                };
+
+                let render_badge = |tool: &ToolStatus| {
+                    let dot_color = if tool.available {
+                        STATUS_OK
+                    } else if tool.category == ToolCategory::Core {
+                        STATUS_MISSING
+                    } else {
+                        STATUS_OPTIONAL_MISSING
+                    };
+                    div()
+                        .px_2p5()
+                        .py_1p5()
+                        .rounded_md()
+                        .bg(rgb(BG_INPUT))
+                        .border_1()
+                        .border_color(rgb(BORDER_SUBTLE))
+                        .flex()
+                        .items_center()
+                        .gap_2()
+                        .child(div().size(px(8.0)).rounded_full().bg(rgb(dot_color)))
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .child(
+                                    div()
+                                        .text_xs()
+                                        .text_color(rgb(TEXT_PRIMARY))
+                                        .child(tool.name),
+                                )
+                                .child(
+                                    div()
+                                        .text_xs()
+                                        .text_color(rgb(TEXT_MUTED))
+                                        .child(tool.detail.clone()),
+                                ),
+                        )
+                };
+
+                let mut section = div()
                     .flex()
-                    .flex_wrap()
+                    .flex_col()
                     .gap_2()
-                    .children(self.tools.iter().map(|tool| {
-                        let dot_color = if tool.available {
-                            STATUS_OK
-                        } else {
-                            STATUS_MISSING
-                        };
+                    .child(
                         div()
-                            .px_2p5()
-                            .py_1p5()
+                            .flex()
+                            .flex_wrap()
+                            .items_center()
+                            .gap_2()
+                            .children(core_tools.into_iter().map(render_badge))
+                            .child(
+                                div()
+                                    .id("btn-toggle-advanced-tools")
+                                    .px_2p5()
+                                    .py_1p5()
+                                    .rounded_md()
+                                    .bg(rgb(BG_BUTTON))
+                                    .hover(|s| s.bg(rgb(BG_BUTTON_HOVER)))
+                                    .border_1()
+                                    .border_color(rgb(BORDER_SUBTLE))
+                                    .text_xs()
+                                    .text_color(rgb(TEXT_MUTED))
+                                    .cursor_pointer()
+                                    .on_click(cx.listener(|this, _, _, cx| {
+                                        this.toggle_advanced_tools(cx);
+                                    }))
+                                    .child(format!(
+                                        "{toggle_prefix} Advanced / Custom 3D Tools (Opsional) ({opt_ok}/{})",
+                                        optional_tools.len()
+                                    )),
+                            ),
+                    );
+
+                if self.show_advanced_tools {
+                    section = section.child(
+                        div()
+                            .p_2()
                             .rounded_md()
                             .bg(rgb(BG_INPUT))
                             .border_1()
                             .border_color(rgb(BORDER_SUBTLE))
                             .flex()
-                            .items_center()
+                            .flex_wrap()
                             .gap_2()
-                            .child(
-                                div()
-                                    .size(px(8.0))
-                                    .rounded_full()
-                                    .bg(rgb(dot_color)),
-                            )
-                            .child(
-                                div()
-                                    .flex()
-                                    .flex_col()
-                                    .child(
-                                        div()
-                                            .text_xs()
-                                            .text_color(rgb(TEXT_PRIMARY))
-                                            .child(tool.name),
-                                    )
-                                    .child(
-                                        div()
-                                            .text_xs()
-                                            .text_color(rgb(TEXT_MUTED))
-                                            .child(tool.detail.clone()),
-                                    ),
-                            )
-                    })),
-            )
+                            .children(optional_tools.into_iter().map(render_badge)),
+                    );
+                }
+
+                section
+            })
     }
 
     fn render_workspace(&self, cx: &mut Context<Self>) -> impl IntoElement {
@@ -635,6 +736,7 @@ impl HarnessApp {
                     .children(self.logs.iter().map(|entry| {
                         let (tag, color) = match entry.stream {
                             LogStream::System => ("[SYS]", LOG_SYS),
+                            LogStream::Info => ("[INFO]", LOG_INFO),
                             LogStream::Stdout => ("[OUT]", LOG_OUT),
                             LogStream::Stderr => ("[ERR]", LOG_ERR),
                         };
